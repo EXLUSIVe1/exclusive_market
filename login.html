@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish – EXCLUSIVE PREMIUM HOUSE</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/jpeg" href="xorezm.jpg" />
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #000, #222);
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 40px;
+      width: 340px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .login-box h1 {
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+      background: rgba(255,255,255,0.03);
+      color: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: gold;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e6b800;
+    }
+
+    p {
+      margin-top: 15px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>🔐 Admin Panelga kirish</h1>
+    <input type="password" id="password" placeholder="Parolni kiriting">
+    <button onclick="checkLogin()">Kirish</button>
+    <p>Faqat administratorlar uchun!</p>
+  </div>
+
+  <script>
+    // Kiritilgan parol: aBRORBEk1532
+    const ADMIN_PASSWORD = "aBRORBEk1532";
+
+    function checkLogin() {
+      const input = document.getElementById("password").value;
+      if (input === ADMIN_PASSWORD) {
+        alert("Xush kelibsiz, admin!");
+        window.location.href = "admin.html";
+      } else {
+        alert("❌ Noto‘g‘ri parol! Qayta urinib ko‘ring.");
+      }
+    }
+  </script>
+
+</body>
+</html>

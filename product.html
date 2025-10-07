@@ -1,0 +1,20 @@
+<script>
+  const productList = document.getElementById("productList");
+  const products = JSON.parse(localStorage.getItem("products")) || [];
+
+  if (products.length === 0) {
+    productList.innerHTML = "<p style='text-align:center;opacity:0.6;'>Mahsulotlar hali qo‘shilmagan.</p>";
+  } else {
+    products.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "product-item";
+      div.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+        <b>${p.price} so‘m</b>
+      `;
+      productList.appendChild(div);
+    });
+  }
+</script>

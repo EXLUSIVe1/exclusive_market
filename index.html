@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusive Premium House</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/jpeg" href="xorezm.jpg" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader">
+    <h1>EXCLUSIVE <span>PREMIUM</span> HOUSE</h1>
+  </div>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">EXCLUSIVE PREMIUM HOUSE</div>
+    <nav>
+      <a href="index.html" class="active">Bosh sahifa</a>
+      <a href="#products">Mahsulotlar</a>
+      <a href="login.html">Admin</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Erkaklar uchun Premium Uslub</h1>
+      <p>Exclusive Premium House – bu shunchaki kiyim emas, bu hayot tarzi.</p>
+      <button class="shop-btn" onclick="window.location.href='#products'">Hozir xarid qiling</button>
+    </div>
+  </section>
+
+  <!-- MAHSULOTLAR -->
+  <section id="products" class="products">
+    <h2>🛍️ Bizning mahsulotlar</h2>
+    <div class="product-grid" id="homeProductList"></div>
+    <div style="text-align:center; margin-top:25px;">
+      <a href="product.html" class="footer-link">Barcha mahsulotlarni ko‘rish →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <a href="https://www.instagram.com/exclusive_premium_house_?utm_source=ig_web_button_share_sheet&igsh=bDA3aG1sMm1kcW5k" target="_blank" class="footer-link">
+        📸 Instagram
+      </a>
+
+      <a href="https://t.me/exclusive_premium_house" target="_blank" class="footer-link">
+        💬 Telegram
+      </a>
+
+      <a href="https://maps.app.goo.gl/GbtjZ3xLaQCwqMk49" target="_blank" class="footer-link">
+        📍 Bizning manzil
+      </a>
+    </div>
+
+    <p class="footer-text">© Sayt Exclusive Premium House tomonidan yaratilgan.</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // === LOADER YOPILISHI ===
+    window.addEventListener("load", () => {
+      document.querySelector(".loader").classList.add("hide");
+    });
+
+    // === MAHSULOTLARNI BOSH SAHIFADA KO‘RSATISH ===
+    const homeProductList = document.getElementById("homeProductList");
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+
+    if (products.length === 0) {
+      homeProductList.innerHTML = "<p style='text-align:center; opacity:0.6;'>Hozircha mahsulotlar mavjud emas.</p>";
+    } else {
+      products.slice(-3).forEach(p => { // eng so‘nggi 3 ta mahsulot
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <p><b>${p.price} so‘m</b></p>
+        `;
+        homeProductList.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>

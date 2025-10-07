@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Premium Kastyum",
+    "description": "Yuqori sifatli italyan matosidan tikilgan klassik kastyum.",
+    "price": "1 500 000 so‘m",
+    "image": "images/kostyum1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Exclusive Palto",
+    "description": "Qishda iliq, jozibali ko‘rinishga ega zamonaviy palto.",
+    "price": "2 100 000 so‘m",
+    "image": "images/palto1.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Charm Kurtka",
+    "description": "Tabiiy charm materialdan tayyorlangan erkaklar kurtkasi.",
+    "price": "1 750 000 so‘m",
+    "image": "images/kurtka1.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Elegant Ko‘ylak",
+    "description": "Klassik oq ko‘ylak — har bir erkak garderobida bo‘lishi shart.",
+    "price": "650 000 so‘m",
+    "image": "images/koylak1.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Sport Krossovka",
+    "description": "Yengil va qulay model — kundalik kiyim bilan mukammal uyg‘unlashadi.",
+    "price": "890 000 so‘m",
+    "image": "images/krossovka1.jpg"
+  }
+]
