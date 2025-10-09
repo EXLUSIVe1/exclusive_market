@@ -38,7 +38,6 @@
     <h2>🛍️ Bizning mahsulotlar</h2>
     <div class="product-grid" id="homeProductList"></div>
     <div style="text-align:center; margin-top:25px;">
-      <a href="product.html" class="footer-link">Barcha mahsulotlarni ko‘rish →</a>
     </div>
   </section>
 
@@ -75,7 +74,7 @@
     if (products.length === 0) {
       homeProductList.innerHTML = "<p style='text-align:center; opacity:0.6;'>Hozircha mahsulotlar mavjud emas.</p>";
     } else {
-      products.slice(-3).forEach(p => { // eng so‘nggi 3 ta mahsulot
+      products.slice(-3).forEach((p, index) => { // eng so‘nggi 3 ta mahsulot
         const div = document.createElement("div");
         div.className = "product";
         div.innerHTML = `
@@ -84,8 +83,15 @@
           <p>${p.description}</p>
           <p><b>${p.price} so‘m</b></p>
         `;
+        div.addEventListener("click", () => openProduct(index));
         homeProductList.appendChild(div);
       });
+    }
+
+    // === BIR MAHSULOTNI OCHISH FUNKSIYASI ===
+    function openProduct(index) {
+      localStorage.setItem("selectedProduct", index);
+      window.location.href = "product.html";
     }
   </script>
 
